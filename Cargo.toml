@@ -7,7 +7,7 @@ edition = "2024"
 license = "GPL-3.0-only"
 description = "Circle — contacts for the COSMIC desktop"
 repository = "https://github.com/Magnetar-OS/circle"
-rust-version = "1.100.0"
+rust-version = "1.100.1"
 # Not on crates.io: this application links libcosmic, a git dependency, and
 # the registry refuses any crate that carries one. Circle ships as a
 # distribution package, not as a crate.
@@ -24,14 +24,14 @@ xdgen = "0.1"
 # Registry versions: cosmic-pim 4 is on crates.io. A commented [patch]
 # below swaps in the sibling checkout for local work. See slate/Cargo.toml for
 # the same note in full.
-cosmic-pim-core = "6.0"
-cosmic-pim-accounts = "6.0"
+cosmic-pim-core = "7.0"
+cosmic-pim-accounts = "7.0"
 # Default features off: the one default is `mail` (IMAP/SMTP through
 # cosmic-pim-mail, with OpenPGP and rsa), which a contacts app never runs.
-cosmic-pim-sync = { version = "6.0", default-features = false }
+cosmic-pim-sync = { version = "7.0", default-features = false }
 # Which kind of collection a sync report is about (`Flavor`), so a failed
 # calendar is left to Slate; also what the tests read the push queue through.
-cosmic-pim-caldav = "6.0"
+cosmic-pim-caldav = "7.0"
 
 # --- COSMIC / UI ---
 i18n-embed = { version = "0.16", features = ["fluent-system", "desktop-requester"] }
@@ -82,7 +82,7 @@ csv = "1.4"
 
 # `search_field`: libcosmic's search field with a clear button only while
 # there is text. Consumed by tag; it unifies with this crate's own libcosmic.
-cosmic-ext-widgets = { git = "https://github.com/Magnetar-OS/cosmic-ext-widgets.git", tag = "v1.3.2" }
+cosmic-ext-widgets = { git = "https://github.com/Magnetar-OS/cosmic-ext-widgets.git", tag = "v1.3.3" }
 
 [dependencies.libcosmic]
 git = "https://github.com/pop-os/libcosmic.git"
