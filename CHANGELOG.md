@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Built on cosmic-pim 8.
+
 ## [1.6.6] - 2026-11-28
 
 ### Changed

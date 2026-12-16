@@ -2,13 +2,13 @@
 
 //! The Circle application shell.
 
-use cosmic::app::{Core, Task, context_drawer};
+use cosmic::app::{Core, Task};
 use cosmic::cosmic_config::CosmicConfigEntry as _;
 use cosmic::iced::Subscription;
 use cosmic::iced::keyboard::{Key, Modifiers};
 use cosmic::prelude::*;
 use cosmic::widget::menu::action::MenuAction as _;
-use cosmic::widget::{self, about::About, menu, nav_bar};
+use cosmic::widget::{self, about::About, context_drawer, menu, nav_bar};
 use cosmic_pim_core::model::{CalendarMeta, Contact};
 use cosmic_pim_core::store::contacts::ContactStore;
 use std::collections::HashMap;
@@ -825,17 +825,13 @@ impl cosmic::Application for AppModel {
         )
     }
 
-    fn context_drawer(&self) -> Option<context_drawer::ContextDrawer<'_, Self::Message>> {
-        if !self.core.window.show_context {
-            return None;
-        }
-        Some(match self.context_page {
-            ContextPage::About => context_drawer::about(
-                &self.about,
-                |url| Message::LaunchUrl(url.to_string()),
+    fn context_drawer(&self) -> widget::ContextDrawer<'_, Self::Message> {
+        match self.context_page {
+            ContextPage::About => context_drawer(
+                widget::about(&self.about, |url| Message::LaunchUrl(url.to_string())),
                 Message::ToggleContextPage(ContextPage::About),
             ),
-            ContextPage::Settings => context_drawer::context_drawer(
+            ContextPage::Settings => context_drawer(
                 crate::ui::settings::view(
                     &self.config,
                     self.store.as_ref().map_or(&[], ContactStore::books),
@@ -846,7 +842,7 @@ impl cosmic::Application for AppModel {
                 Message::ToggleContextPage(ContextPage::Settings),
             )
             .title(fl!("settings")),
-            ContextPage::Accounts => context_drawer::context_drawer(
+            ContextPage::Accounts => context_drawer(
                 crate::ui::accounts::view(
                     self.accounts.as_ref().map_or(&[], |a| a.accounts()),
                     &self.registry,
@@ -858,7 +854,7 @@ impl cosmic::Application for AppModel {
                 Message::ToggleContextPage(ContextPage::Accounts),
             )
             .title(fl!("accounts")),
-        })
+        }
     }
 
     fn view(&self) -> Element<'_, Self::Message> {
@@ -949,12 +945,12 @@ impl AppModel {
             }
             Message::ToggleContextPage(page) => {
                 if self.context_page == page {
-                    self.core.window.show_context = !self.core.window.show_context;
+                    self.core.toggle_show_context();
                 } else {
                     self.context_page = page;
-                    self.core.window.show_context = true;
+                    self.core.set_show_context(true);
                 }
-                if page == ContextPage::Accounts && self.core.window.show_context {
+                if page == ContextPage::Accounts && self.core.show_context() {
                     return self.reload_accounts();
                 }
             }
@@ -1182,7 +1178,7 @@ impl AppModel {
             }
             Message::ShowAccounts => {
                 self.context_page = ContextPage::Accounts;
-                self.core.window.show_context = true;
+                self.core.set_show_context(true);
                 return self.reload_accounts();
             }
 

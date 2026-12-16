@@ -24,14 +24,14 @@ xdgen = "0.1"
 # Registry versions: cosmic-pim 4 is on crates.io. A commented [patch]
 # below swaps in the sibling checkout for local work. See slate/Cargo.toml for
 # the same note in full.
-cosmic-pim-core = "7.0"
-cosmic-pim-accounts = "7.0"
+cosmic-pim-core = "8.0"
+cosmic-pim-accounts = "8.0"
 # Default features off: the one default is `mail` (IMAP/SMTP through
 # cosmic-pim-mail, with OpenPGP and rsa), which a contacts app never runs.
-cosmic-pim-sync = { version = "7.0", default-features = false }
+cosmic-pim-sync = { version = "8.0", default-features = false }
 # Which kind of collection a sync report is about (`Flavor`), so a failed
 # calendar is left to Slate; also what the tests read the push queue through.
-cosmic-pim-caldav = "7.0"
+cosmic-pim-caldav = "8.0"
 
 # --- COSMIC / UI ---
 i18n-embed = { version = "0.16", features = ["fluent-system", "desktop-requester"] }
@@ -40,14 +40,14 @@ rust-embed = "8.14"
 open = "5.4"
 tokio = { version = "1.54", features = ["full"] }
 
-chrono = { version = "0.4.45", features = ["clock", "serde"] }
+chrono = { version = "0.4.46", features = ["clock", "serde"] }
 # Center-crops and downscales a chosen photo before it is embedded in the card:
 # a camera photo pasted verbatim makes a 10 MB vCard that some servers reject.
 # Already in the dependency graph through libcosmic, so this costs no new build.
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 # The single-instance hand-over serialises its request as JSON (Slate does the
 # same), the pop-launcher plugin speaks newline-delimited JSON on stdio, and
 # the link store's records are JSON files under `.links/`.
@@ -69,7 +69,7 @@ sha2 = "0.11"
 # it a number to dial or text. Already in the tree through libcosmic, and used
 # directly here for the same reason Slate does — the alternative is shelling
 # out to a CLI that may not be installed alongside the daemon.
-zbus = "6.5"
+zbus = "6.6"
 # The launcher plugin starts Circle, and the mail handler, as units of the
 # user's systemd session rather than as children of pop-launcher, which reaps
 # its plugins. libcosmic's launcher crate, from the same repository and so the
@@ -82,7 +82,7 @@ csv = "1.4"
 
 # `search_field`: libcosmic's search field with a clear button only while
 # there is text. Consumed by tag; it unifies with this crate's own libcosmic.
-cosmic-ext-widgets = { git = "https://github.com/Magnetar-OS/cosmic-ext-widgets.git", tag = "v1.3.3" }
+cosmic-ext-widgets = { git = "https://github.com/Magnetar-OS/cosmic-ext-widgets.git", tag = "v1.3.4" }
 
 [dependencies.libcosmic]
 git = "https://github.com/pop-os/libcosmic.git"

@@ -82,7 +82,7 @@ impl AppModel {
     pub(super) fn sync_alert(&mut self, attention: Vec<String>) -> Task<Message> {
         let changed = attention != self.sync_attention;
         self.sync_attention = attention;
-        let page_open = self.core.window.show_context && self.context_page == ContextPage::Accounts;
+        let page_open = self.core.show_context() && self.context_page == ContextPage::Accounts;
         if !changed || page_open || self.sync_attention.is_empty() {
             return Task::none();
         }
