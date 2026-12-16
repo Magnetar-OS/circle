@@ -289,6 +289,9 @@ pub struct AppModel {
     toasts: widget::Toasts<Message>,
     /// Set when the store could not be opened at all.
     fatal: Option<String>,
+    /// libcosmic's nav state was switched off by `sync_nav`, not by the
+    /// user, and is switched back on when the nav returns.
+    nav_hidden: bool,
 }
 
 /// The duplicate review screen's state: the pairs still to ask about, and a
@@ -641,8 +644,10 @@ impl cosmic::Application for AppModel {
             dialog: None,
             toasts: widget::Toasts::new(Message::CloseToast),
             fatal: None,
+            nav_hidden: false,
         };
         model.fatal = fatal;
+        model.sync_nav();
 
         // Blobs whose contact was deleted without the delete being undone are
         // orphans. Swept here rather than at delete time, because a delete is
@@ -790,6 +795,7 @@ impl cosmic::Application for AppModel {
             self.csv = None;
         } else if self.editor.is_some() {
             self.editor = None;
+            self.sync_nav();
         } else if self.selecting {
             self.selecting = false;
             self.checked.clear();
@@ -806,6 +812,7 @@ impl cosmic::Application for AppModel {
 
     fn on_window_resize(&mut self, _id: cosmic::iced::window::Id, width: f32, _height: f32) {
         self.width = width;
+        self.sync_nav();
     }
 
     fn dialog(&self) -> Option<Element<'_, Self::Message>> {
@@ -918,7 +925,8 @@ impl cosmic::Application for AppModel {
     }
 
     /// Dispatches one message, then re-resolves relationships if the
-    /// selection moved.
+    /// selection moved, and brings libcosmic's nav state in line with
+    /// whether the nav is showing (see `sync_nav`).
     ///
     /// The check lives here rather than beside each of the dozen places that
     /// set `selected` — several of which return early — so a new one cannot
@@ -930,11 +938,34 @@ impl cosmic::Application for AppModel {
         if self.selected != before {
             self.refresh_relations();
         }
+        self.sync_nav();
         task
     }
 }
 
 impl AppModel {
+    /// Keeps libcosmic's nav state in step with `nav_model`.
+    ///
+    /// libcosmic b3ce212 lays out and pads the nav slot whenever its own nav
+    /// state is on, even while `nav_model` is `None`: while editing, an
+    /// empty 16px gutter left of the editor. So the state goes off with the
+    /// nav and back on with it, but only when this turned it off: a sidebar
+    /// the user collapsed stays collapsed. A condensed window is left alone
+    /// on the way back, because an open nav there covers the content;
+    /// `on_window_resize` finishes it once the window is wide again, and also
+    /// catches a window that was condensed when the nav went away.
+    fn sync_nav(&mut self) {
+        if cosmic::Application::nav_model(self).is_none() {
+            if self.core.nav_bar_active() {
+                self.core.nav_bar_set_toggled(false);
+                self.nav_hidden = true;
+            }
+        } else if self.nav_hidden && !self.core.is_condensed() {
+            self.nav_hidden = false;
+            self.core.nav_bar_set_toggled(true);
+        }
+    }
+
     #[allow(clippy::too_many_lines)]
     fn dispatch(&mut self, message: Message) -> Task<Message> {
         match message {
