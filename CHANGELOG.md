@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Rebuilt against the current COSMIC libraries (libcosmic `19129b6`).
 - Built on cosmic-pim 8.0.1.
 
 ## [1.6.6] - 2026-11-28
