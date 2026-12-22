@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.7] - 2026-12-22
+
 ### Changed
 
 - Rebuilt against the current COSMIC libraries (libcosmic `19129b6`).
@@ -520,7 +522,8 @@ All notable changes to this project are documented here. The format follows
   buttons in the editor, and the back button in the narrow layout — now has a
   tooltip. An icon alone is not a name.
 
-[Unreleased]: https://github.com/Magnetar-OS/circle/compare/v1.6.6...HEAD
+[Unreleased]: https://github.com/Magnetar-OS/circle/compare/v1.6.7...HEAD
+[1.6.7]: https://github.com/Magnetar-OS/circle/compare/v1.6.6...v1.6.7
 [1.6.6]: https://github.com/Magnetar-OS/circle/compare/v1.6.5...v1.6.6
 [1.6.5]: https://github.com/Magnetar-OS/circle/compare/v1.6.4...v1.6.5
 [1.6.4]: https://github.com/Magnetar-OS/circle/compare/v1.6.3...v1.6.4
