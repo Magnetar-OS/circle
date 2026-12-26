@@ -7,7 +7,7 @@ edition = "2024"
 license = "GPL-3.0-only"
 description = "Circle — contacts for the COSMIC desktop"
 repository = "https://github.com/Magnetar-OS/circle"
-rust-version = "1.100.1"
+rust-version = "1.101.0"
 # Not on crates.io: this application links libcosmic, a git dependency, and
 # the registry refuses any crate that carries one. Circle ships as a
 # distribution package, not as a crate.
@@ -69,7 +69,7 @@ sha2 = "0.11"
 # it a number to dial or text. Already in the tree through libcosmic, and used
 # directly here for the same reason Slate does — the alternative is shelling
 # out to a CLI that may not be installed alongside the daemon.
-zbus = "6.8"
+zbus = "6.9"
 # The launcher plugin starts Circle, and the mail handler, as units of the
 # user's systemd session rather than as children of pop-launcher, which reaps
 # its plugins. libcosmic's launcher crate, from the same repository and so the
@@ -82,7 +82,7 @@ csv = "1.4"
 
 # `search_field`: libcosmic's search field with a clear button only while
 # there is text. Consumed by tag; it unifies with this crate's own libcosmic.
-cosmic-ext-widgets = { git = "https://github.com/Magnetar-OS/cosmic-ext-widgets.git", tag = "v1.3.4" }
+cosmic-ext-widgets = { git = "https://github.com/Magnetar-OS/cosmic-ext-widgets.git", tag = "v1.3.5" }
 
 [dependencies.libcosmic]
 git = "https://github.com/pop-os/libcosmic.git"
